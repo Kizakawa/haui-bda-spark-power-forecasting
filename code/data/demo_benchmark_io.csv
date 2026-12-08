@@ -1,0 +1,5 @@
+Phuong_phap,Thoi_gian_s,Dung_luong_MB,Tang_RAM_MB
+1. Pandas (Đọc TXT/CSV),21.87,126.8,176.3
+2. PySpark (TXT -> Parquet Snappy),15.17,21.44,153.8
+3. Pandas (Đọc trực tiếp Parquet),0.23,21.44,271.7
+4. PySpark (Đọc Parquet + Cache),5.16,21.44,250.8

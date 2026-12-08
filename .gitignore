@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.pptx
+
+# Du lieu tho UCI (>100MB) va cac thu muc Parquet trung gian
+data/household_power_consumption.txt
+data/*.zip
+data/raw_power.parquet/
+data/bench_power.parquet/
+data/processed/
+outputs/
+
+# Giu lai du lieu ket qua thuc nghiem nhe va trong so mo hinh LSTM
+!code/data/*
+!code/models/*
