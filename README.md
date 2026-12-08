@@ -36,6 +36,8 @@
 
 ```text
 .
+├── .github/
+│   └── pull_request_template.md
 ├── Báo cáo/
 │   ├── Bang_Phan_Cong_Nhiem_Vu_5_Tuan.docx
 │   └── Nhom06-Du_bao_tieu_thu_dien_ho_gia_dinh_Apache_Spark.docx
@@ -53,6 +55,12 @@
 │   ├── models/
 │   │   ├── lstm_model.pt
 │   │   └── lstm_scaler.json
+│   ├── modules/
+│   │   ├── part1_eda_preprocess.py
+│   │   ├── part2_daily_sarimax.py
+│   │   ├── part3_spark_benchmark_gbt.py
+│   │   ├── part4_hourly_lstm.py
+│   │   └── part5_eval_hems.py
 │   ├── BDA_BTL_Nhom.ipynb
 │   └── app.py
 ├── Nhom06-Du_bao_tieu_thu_dien_ho_gia_dinh_Apache_Spark.pptx
@@ -65,13 +73,13 @@
 
 ## 4. Phân công thực hiện (Nhóm 6)
 
-| TT | Thành viên | Mã sinh viên | Nội dung phụ trách chính |
-| :-: | :--- | :---: | :--- |
-| 1 | **Tống Minh Hiếu** | `2023602021` | **Phần 1 (`BDA_BTL_Nhom.ipynb`):** Nạp dữ liệu UCI, chuyển đổi Parquet, kiểm định 9 đợt mất tín hiệu, tổng hợp lưới giờ/ngày, Split-First, điền khuyết 2 tầng, 16 đặc trưng Spark Window và EDA |
-| 2 | **Nguyễn Văn Hiếu** | `2023606332` | **Phần 2 (`BDA_BTL_Nhom.ipynb`):** Phân rã STL, kiểm định dừng ADF/KPSS, ACF/PACF, Baseline `Seasonal Naive (m=7)`, mô hình chuỗi Ngày `SARIMAX + Fourier` và kiểm định Ljung-Box |
-| 3 | **Phan Quốc Bảo** *(Nhóm trưởng)* | `2023603325` | **Phần 3 (`BDA_BTL_Nhom.ipynb`):** Thực nghiệm hiệu năng dữ liệu lớn (`Pandas vs PySpark` I/O và mở rộng 1–5 hộ), mô hình chuỗi Giờ `PySpark MLlib GBTRegressor` và `Time-Series CV 5 fold` |
-| 4 | **Hà Duy Khánh** | `2023600908` | **Phần 4 (`BDA_BTL_Nhom.ipynb`):** Chuẩn hóa theo tập Train, `WindowDataset 24h`, huấn luyện mạng học sâu `PyTorch LSTM` 2 tầng và lưu trọng số `lstm_model.pt` |
-| 5 | **Ngô Ngọc Khánh** | `2023602383` | **Phần 5 (`BDA_BTL_Nhom.ipynb`) & `code/app.py`:** Tổng hợp đối sánh 3 mô hình, đánh giá phân loại đỉnh (`> P90`), phân tích HEMS theo biểu giá EDF và xây dựng giao diện Streamlit 4 Tab |
+| TT | Thành viên | Mã sinh viên | Module & Nhánh Git | Nội dung phụ trách chính |
+| :-: | :--- | :---: | :--- | :--- |
+| 1 | **Tống Minh Hiếu** | `2023602021` | `code/modules/part1_eda_preprocess.py`<br>`part1-tong-minh-hieu` | **Phần 1:** Nạp dữ liệu UCI, chuyển đổi Parquet, kiểm định 9 đợt mất tín hiệu, tổng hợp lưới giờ/ngày, Split-First, điền khuyết 2 tầng, 16 đặc trưng Spark Window và EDA |
+| 2 | **Nguyễn Văn Hiếu** | `2023606332` | `code/modules/part2_daily_sarimax.py`<br>`part2-nguyen-van-hieu` | **Phần 2:** Phân rã STL, kiểm định dừng ADF/KPSS, ACF/PACF, Baseline `Seasonal Naive (m=7)`, mô hình chuỗi Ngày `SARIMAX + Fourier` và kiểm định Ljung-Box |
+| 3 | **Phan Quốc Bảo** *(Nhóm trưởng)* | `2023603325` | `code/modules/part3_spark_benchmark_gbt.py`<br>`part3-phan-quoc-bao` | **Phần 3:** Thực nghiệm hiệu năng dữ liệu lớn (`Pandas vs PySpark` I/O và mở rộng 1–5 hộ), mô hình chuỗi Giờ `PySpark MLlib GBTRegressor` và `Time-Series CV 5 fold` |
+| 4 | **Hà Duy Khánh** | `2023600908` | `code/modules/part4_hourly_lstm.py`<br>`part4-ha-duy-khanh` | **Phần 4:** Chuẩn hóa theo tập Train, `WindowDataset 24h`, huấn luyện mạng học sâu `PyTorch LSTM` 2 tầng và lưu trọng số `lstm_model.pt` |
+| 5 | **Ngô Ngọc Khánh** | `2023602383` | `code/modules/part5_eval_hems.py`, `code/app.py`<br>`part5-ngo-ngoc-khanh` | **Phần 5 & Giao diện:** Tổng hợp đối sánh 3 mô hình, đánh giá phân loại đỉnh (`> P90`), phân tích HEMS theo biểu giá EDF và xây dựng giao diện Streamlit 4 Tab |
 
 ---
 
@@ -114,20 +122,25 @@ streamlit run code/app.py
 
 ### 6.3. Quy trình Git dành cho thành viên nhóm
 
+Mỗi thành viên sử dụng đúng nhánh và tệp module được phân công để tránh xung đột mã nguồn và bảo đảm hệ thống GitHub ghi nhận đầy đủ đóng góp cá nhân trong mục **Commits** và **Insights → Contributors**:
+
 ```bash
-# 1. Tải kho lưu trữ về máy
+# 1. Cấu hình email trùng khớp với tài khoản GitHub cá nhân (chỉ làm một lần trên máy)
+git config --global user.name "Ten-GitHub-Cua-Ban"
+git config --global user.email "email-dang-ky-github@gmail.com"
+
+# 2. Tải kho lưu trữ về máy và chuyển sang nhánh được phân công
 git clone https://github.com/Kizakawa/haui-bda-spark-power-forecasting.git
 cd haui-bda-spark-power-forecasting
+git checkout <ten-nhanh-cua-ban>
+git pull origin <ten-nhanh-cua-ban>
 
-# 2. Đồng bộ thay đổi mới nhất từ nhánh chính
-git checkout main
-git pull origin main
+# 3. Chỉnh sửa tệp module trong code/modules/ (hoặc code/app.py), lưu và commit
+git add code/modules/<tep-phu-trach>.py
+git commit -m "feat(partX): mo ta ngan gon noi dung cap nhat"
 
-# 3. Tạo nhánh làm việc riêng cho phần phụ trách trước khi chỉnh sửa
-git checkout -b feature/ten-phan-phu-trach
-
-# 4. Lưu và đẩy cập nhật lên nhánh riêng
-git add <ten-tep-da-sua>
-git commit -m "Mo ta ngan gon noi dung cap nhat"
-git push -u origin feature/ten-phan-phu-trach
+# 4. Đẩy nhánh lên GitHub và mở Pull Request (ghi kèm Closes #<so-issue>)
+git push -u origin <ten-nhanh-cua-ban>
 ```
+
+> **Lưu ý khi gộp nhánh:** Nhóm trưởng kiểm tra Pull Request và chọn **Create a merge commit** để giữ nguyên toàn bộ lịch sử commit và thông tin tác giả của từng thành viên trên nhánh `main`.
