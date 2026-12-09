@@ -120,8 +120,8 @@ def simulate_hems_forward(
     shift_pct=30.0,
 ):
     """
-    Mo phong dieu do HEMS nhan qua: chi doi tai tu khung ngay [06h, 22h) cua ngay d
-    sang khung dem thap diem ke tiep [22h ngay d, 06h ngay d+1) bang lap day thung lung.
+    Mô phỏng điều độ HEMS nhân quả: chỉ dời tải từ khung ngày [06h, 22h) của ngày d
+    sang khung đêm thấp điểm kế tiếp [22h ngày d, 06h ngày d+1) bằng lấp đầy thung lũng.
     """
     dt = pd.DatetimeIndex(pd.to_datetime(df_hourly.index if isinstance(df_hourly.index, pd.DatetimeIndex) else df_hourly["datetime"]))
     hours = dt.hour.values
@@ -129,8 +129,8 @@ def simulate_hems_forward(
     real_mask = (df_hourly["is_imputed"].values == 0)
     actual_kw = df_hourly["Actual_kW"].values.astype(float).copy()
 
-    # Gan moi gio dem vao "ngay van hanh" cua buoi toi bat dau luc 22h:
-    # 22h-23h ngay d thuoc dem cua ngay d; 00h-05h ngay d+1 thuoc dem cua ngay d.
+    # Gán mỗi giờ đêm vào "ngày vận hành" của buổi tối bắt đầu lúc 22h:
+    # 22h–23h ngày d thuộc đêm của ngày d; 00h–05h ngày d+1 thuộc đêm của ngày d.
     night_cycle_date = np.where(
         hours >= 22,
         dt.date,
@@ -157,7 +157,7 @@ def simulate_hems_forward(
             continue
         tgt_idx = np.where((night_cycle_date == d_val) & off_real)[0]
         if len(tgt_idx) == 0:
-            # Ngay bien cuoi khong co dem ke tiep hop le trong tap du lieu thi khong doi
+            # Ngày biên cuối không có đêm kế tiếp hợp lệ trong tập dữ liệu thì giữ nguyên
             continue
         day_add = float(flex_kwh[src_idx].sum())
         if day_add <= 0.0:
@@ -166,13 +166,13 @@ def simulate_hems_forward(
         effective_mask[src_idx] = True
         after[src_idx] -= flex_kwh[src_idx]
 
-        # Lap day thung lung (water-filling) trong dem ke tiep, uu tien giu duoi peak_kw
+        # Lấp đầy thung lũng (water-filling) trong đêm kế tiếp, ưu tiên giữ dưới peak_kw
         rem = day_add
         caps = np.maximum(0.0, peak_kw - after[tgt_idx])
         cap_total = float(caps.sum())
         if cap_total > 1e-12:
             take = min(rem, cap_total)
-            # Phan bo theo ty le khoang trong cho toi khi cham tran peak_kw
+            # Phân bổ theo bậc thung lũng cho tới khi chạm trần peak_kw
             order = np.argsort(after[tgt_idx])
             sorted_idx = tgt_idx[order]
             levels = after[sorted_idx].copy()

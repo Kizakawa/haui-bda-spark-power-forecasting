@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-Ung dung minh hoa (Streamlit): Phan tich du lieu lon, du bao phu tai dien va dieu do HEMS.
-Phu trach: Ngo Ngoc Khanh (MSV: 2023602383)
-Chay lenh: streamlit run code/app.py
+Ứng dụng minh họa (Streamlit): Phân tích dữ liệu lớn, dự báo phụ tải điện và điều độ HEMS.
+Phụ trách: Ngô Ngọc Khánh (MSV: 2023602383)
+Chạy lệnh: streamlit run code/app.py
 """
 import json
 import os
@@ -75,11 +75,11 @@ def load_daily_test():
 
 @st.cache_resource
 def load_lstm_bundle(model_path, scaler_path):
-    """Nap mot lan trong so PyTorch LSTM va scaler JSON."""
+    """Nạp một lần trọng số PyTorch LSTM và tham số chuẩn hóa JSON."""
     if not HAS_TORCH:
-        return None, None, "May chua cai dat PyTorch nen chua chay duoc suy dien truc tiep."
+        return None, None, "Máy chưa cài đặt PyTorch nên chưa chạy được suy diễn trực tiếp."
     if not (os.path.exists(model_path) and os.path.exists(scaler_path)):
-        return None, None, "Chua co tep code/models/lstm_model.pt hoac lstm_scaler.json."
+        return None, None, "Chưa có tệp code/models/lstm_model.pt hoặc lstm_scaler.json."
     with open(scaler_path, "r", encoding="utf-8") as f:
         scaler = json.load(f)
     cols = scaler["cols"]
@@ -90,7 +90,7 @@ def load_lstm_bundle(model_path, scaler_path):
 
 
 def predict_next_hour_lstm(df_window, model_path, scaler_path):
-    """Suy dien gia tri cong suat gio ke tiep bang trong so PyTorch LSTM."""
+    """Suy diễn giá trị công suất giờ kế tiếp bằng trọng số PyTorch LSTM."""
     model, scaler, err = load_lstm_bundle(model_path, scaler_path)
     if err:
         return None, err
@@ -407,8 +407,6 @@ def render_app():
         lookback_req = int(scaler_meta.get("lookback", 24)) if scaler_meta else 24
 
         sample_csv_path = os.path.join(DATA_DIR, "sample_upload_window.csv")
-        if not os.path.exists(sample_csv_path):
-            sample_csv_path = os.path.join(DATA_DIR, "sample_upload_24h.csv")
         if os.path.exists(sample_csv_path):
             with open(sample_csv_path, "rb") as sf:
                 st.download_button(
