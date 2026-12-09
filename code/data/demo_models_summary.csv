@@ -1,6 +1,8 @@
 Luong,Mo_hinh,MAE,RMSE,MAPE,sMAPE,MASE,Time_s
-Chuỗi Ngày (87d),Baseline: Seasonal Naive (m=7),0.3353,0.4036,30.43,33.43,1.1716,0.001
-Chuỗi Ngày (87d),MH 1: SARIMAX + Fourier,0.1836,0.2497,18.81,16.45,0.6414,7.69
-Chuỗi Giờ (2.086h),Baseline: Seasonal Naive (24h),0.5678,0.8283,70.09,50.47,0.8644,0.001
-Chuỗi Giờ (2.086h),MH 2: PySpark MLlib GBT,0.3423,0.4929,41.09,32.86,0.5211,48.08
-Chuỗi Giờ (2.086h),MH 3: PyTorch LSTM,0.3399,0.4847,40.87,33.22,0.5175,20.44
+Chuỗi Ngày (82d thật),Baseline: Naive-1d,0.2322,0.3015,19.62,21.35,0.8109,0.00016
+Chuỗi Ngày (82d thật),Baseline: Seasonal Naive (m=7),0.3465,0.4135,31.5,34.66,1.2103,0.00017
+Chuỗi Ngày (82d thật),MH 1: SARIMAX + Fourier,0.1986,0.2657,20.31,17.66,0.6936,5.53
+Chuỗi Giờ (1.998h thật),Baseline: Persistence (1h),0.4581,0.6633,49.23,41.58,0.6975,0.00032
+Chuỗi Giờ (1.998h thật),Baseline: Seasonal Naive (24h),0.5773,0.8406,71.49,51.08,0.8788,0.00018
+Chuỗi Giờ (1.998h thật),MH 2: PySpark MLlib GBT,0.3551,0.5037,43.8,34.52,0.5406,47.67
+Chuỗi Giờ (1.998h thật),MH 3: PyTorch LSTM (Seed 2024),0.3438,0.5027,37.34,32.28,0.5233,41.06

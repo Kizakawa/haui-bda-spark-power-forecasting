@@ -1,0 +1,5 @@
+Chien_luoc,So_gio_can_thiep,Dien_nang_doi_kWh,Hoa_don_EUR,Tiet_kiem_EUR,So_gio_vuot_P90_sau,Dinh_cuc_dai_kW,Dinh_dem_sau_doi_kW
+1. Không điều độ (Gốc),0,0.0,452.18,0.0,144,5.627,2.91
+2. Hẹn giờ cố định (Mọi giờ ngày),1315,241.53,432.85,19.32,77,4.8,2.91
+3. Cảnh báo PySpark GBT,242,64.13,447.05,5.13,106,4.8,2.91
+4. Tham chiếu biết trước đỉnh,138,54.32,447.83,4.35,77,4.8,2.91

@@ -1,5 +1,7 @@
-Phuong_phap,Thoi_gian_s,Dung_luong_MB,Tang_RAM_MB
-1. Pandas (Đọc TXT/CSV),21.87,126.8,176.3
-2. PySpark (TXT -> Parquet Snappy),15.17,21.44,153.8
-3. Pandas (Đọc trực tiếp Parquet),0.23,21.44,271.7
-4. PySpark (Đọc Parquet + Cache),5.16,21.44,250.8
+Tac_vu,Cong_cu,Phuong_phap,Thoi_gian_s,Thoi_gian_std,T_khoi_tao_s,T_thuc_thi_s,Peak_RSS_MB,Peak_RSS_std
+1. Đọc & ép kiểu TXT,Pandas,1. Đọc & ép kiểu TXT (Pandas),12.2,0.28,0.0,12.2,725.4,67.2
+1. Đọc & ép kiểu TXT,PySpark,1. Đọc & ép kiểu TXT (PySpark),17.61,0.94,9.39,8.21,618.1,2.1
+2. Chuyển TXT -> Parquet,Pandas,2. Chuyển TXT -> Parquet (Pandas),12.55,0.09,0.0,12.55,749.8,46.0
+2. Chuyển TXT -> Parquet,PySpark,2. Chuyển TXT -> Parquet (PySpark),35.03,1.18,9.55,25.48,1346.7,130.6
+3. Đọc Parquet & đếm,Pandas,3. Đọc Parquet & đếm (Pandas),0.78,0.0,0.0,0.78,407.3,12.9
+3. Đọc Parquet & đếm,PySpark,3. Đọc Parquet & đếm (PySpark),15.97,0.58,9.45,6.52,575.7,8.0

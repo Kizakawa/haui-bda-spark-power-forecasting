@@ -9,25 +9,25 @@
     "hour_cos",
     "is_weekend"
   ],
-  "lookback": 24,
+  "lookback": 168,
   "mu": {
-    "Global_active_power": 1.1097979554578525,
-    "Global_reactive_power": 0.12195328649551825,
-    "Voltage": 240.79869416138044,
-    "Global_intensity": 4.701647960646727,
-    "Sub_metering_3": 390.41065616381314,
-    "hour_sin": -0.00017472044619949639,
-    "hour_cos": 0.00010087489664614337,
-    "is_weekend": 0.28622166163242274
+    "Global_active_power": 1.1094111584264743,
+    "Global_reactive_power": 0.12186529559768007,
+    "Voltage": 240.7987343967511,
+    "Global_intensity": 4.699965926045088,
+    "Sub_metering_3": 390.3336705756174,
+    "hour_sin": -0.0005945460731093288,
+    "hour_cos": 0.0005020211813382496,
+    "is_weekend": 0.2839947841786753
   },
   "sd": {
-    "Global_active_power": 0.9134338803708645,
-    "Global_reactive_power": 0.06676199555496533,
-    "Voltage": 3.066302276764273,
-    "Global_intensity": 3.824886639897219,
-    "Sub_metering_3": 443.8521815044665,
-    "hour_sin": 0.7071404039665611,
-    "hour_cos": 0.7070966203973419,
-    "is_weekend": 0.4520017838055172
+    "Global_active_power": 0.9155778065915604,
+    "Global_reactive_power": 0.06691379075401832,
+    "Voltage": 3.0734535895631527,
+    "Global_intensity": 3.8338675671958296,
+    "Sub_metering_3": 444.94403993754037,
+    "hour_sin": 0.7070505996930975,
+    "hour_cos": 0.7071861905451503,
+    "is_weekend": 0.45094185286453703
   }
 }

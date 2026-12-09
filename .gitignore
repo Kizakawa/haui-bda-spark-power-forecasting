@@ -2,20 +2,25 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .venv/
+.venv-colab/
 venv/
+bench_worker.py
 .DS_Store
 Thumbs.db
 ~$*.docx
 ~$*.pptx
 
-# Du lieu tho UCI (>100MB) va cac thu muc Parquet trung gian
+# Dữ liệu thô UCI (> 100 MB) và các thư mục Parquet trung gian
 data/household_power_consumption.txt
 data/*.zip
 data/raw_power.parquet/
 data/bench_power.parquet/
+data/bench_scale_k*.parquet/
 data/processed/
 outputs/
+outputs_colab.zip
+colab_bundle.zip
 
-# Giu lai du lieu ket qua thuc nghiem nhe va trong so mo hinh LSTM
+# Giữ lại dữ liệu tổng hợp nhẹ cho Streamlit và trọng số mô hình LSTM
 !code/data/*
 !code/models/*
